@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "WE Learn 自动下一节",
+  "version": "2.7.0",
+  "description": "适配视听说与综合教程：先ShowMenu打开侧栏，再点SelectSCO小节；只认顶部NextSCO；不点正文Helpful Words。",
+  "permissions": ["storage", "alarms", "tabs"],
+  "host_permissions": ["*://*.sflep.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["*://*.sflep.com/*"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
